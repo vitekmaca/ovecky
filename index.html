@@ -116,7 +116,7 @@
 
   <div class="field">
     <label id="lbl-count">Počet oveček</label>
-    <input type="number" id="count" value="20" min="1" max="100">
+    <input type="number" id="count" value="20" min="1" max="500">
   </div>
 
   <div class="field">
@@ -155,7 +155,7 @@ const VOICES = {
     speedLabels: ['🐢 Pomalu','🐑 Normálně','🐇 Rychle'],
     title: 'Počítání oveček',
     subtitle: 'Usni klidně a sni...',
-    done: '😴 Sladké sny...',
+    done: '😴 Dobrou noc...',
     texts: buildCzechTexts(),
   },
   leni: {
@@ -169,7 +169,7 @@ const VOICES = {
     speedLabels: ['🐢 Langsam','🐑 Normal','🐇 Schnell'],
     title: 'Schäfchen zählen',
     subtitle: 'Schlaf gut und träum schön...',
-    done: '😴 Süße Träume...',
+    done: '😴 Gute Nacht...',
     texts: buildGermanTexts(),
   },
   jan: {
@@ -183,7 +183,7 @@ const VOICES = {
     speedLabels: ['🐢 Langsam','🐑 Normal','🐇 Schnell'],
     title: 'Schäfchen zählen',
     subtitle: 'Schlaf gut und träum schön...',
-    done: '😴 Süße Träume...',
+    done: '😴 Gute Nacht...',
     texts: buildGermanTexts(),
   },
 };
@@ -275,7 +275,8 @@ async function startCounting() {
   if(running) return;
   const voiceKey = document.getElementById('voice').value;
   const v = VOICES[voiceKey];
-  const total = Math.min(parseInt(document.getElementById('count').value)||20, 100);
+  const maxSheep = voiceKey === 'antonin' ? 500 : 100;
+  const total = Math.min(parseInt(document.getElementById('count').value)||20, maxSheep);
 
   running=true; stopFlag=false;
   document.getElementById('btnStart').style.display='none';
@@ -306,10 +307,12 @@ async function startCounting() {
   document.getElementById('btnStart').style.display='block';
   document.getElementById('btnStop').style.display='none';
   if(!stopFlag){
+    document.getElementById('progressFill').style.width='100%';
+    document.getElementById('currentText').textContent='😴';
+    await playAudio(`${v.dir}/goodnight.mp3`);
     document.getElementById('doneMsg').style.display='block';
     document.getElementById('doneMsg').textContent=v.done;
     document.getElementById('currentText').textContent='😴 zzz...';
-    document.getElementById('progressFill').style.width='100%';
   }
 }
 
